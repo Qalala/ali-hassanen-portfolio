@@ -41,7 +41,3 @@ The stack is:
 - `/thank-you` form confirmation
 - `/privacy` and `/terms`
 - custom 404
-
-## Deploy
-
-The app is ready for Vercel. Set `NEXT_PUBLIC_SITE_URL` to the live domain and add the SMTP variables from `.env.example`.
