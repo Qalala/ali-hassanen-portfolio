@@ -29,7 +29,7 @@ export default function ContactForm() {
 
     setLoading(true);
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
 
     try {
       const response = await fetch("/api/contact", {

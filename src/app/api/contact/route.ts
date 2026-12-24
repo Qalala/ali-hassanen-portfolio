@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+export const maxDuration = 30;
+
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS = 5;
 const hits = new Map<string, number[]>();
@@ -24,6 +26,56 @@ function limited(ip: string) {
   stamps.push(now);
   hits.set(ip, stamps);
   return false;
+}
+
+function smtpConfig() {
+  const host = process.env.SMTP_HOST || "smtp.gmail.com";
+  const user = process.env.SMTP_USER || "alimohamedhassan22@gmail.com";
+  const pass = (process.env.SMTP_PASS || "").replace(/\s+/g, "");
+  const to = process.env.CONTACT_TO_EMAIL || "alimohamedhassan22@gmail.com";
+  const from = process.env.SMTP_FROM || user;
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure = process.env.SMTP_SECURE === "true" || port === 465;
+  return { host, user, pass, to, from, port, secure };
+}
+
+async function sendContactMail(input: { name: string; email: string; message: string }) {
+  const { host, user, pass, to, from, port, secure } = smtpConfig();
+  if (!pass) {
+    throw new Error("SMTP_PASS is not configured");
+  }
+
+  const attempts = [
+    { port, secure },
+    ...(port === 465 ? [] : [{ port: 465, secure: true }]),
+  ];
+
+  let lastError: unknown;
+  for (const attempt of attempts) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host,
+        port: attempt.port,
+        secure: attempt.secure,
+        auth: { user, pass },
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 12000,
+      });
+      await transporter.sendMail({
+        from,
+        to,
+        replyTo: input.email,
+        subject: `Portfolio message from ${input.name}`,
+        text: `${input.name} <${input.email}>\n\n${input.message}`,
+      });
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError;
 }
 
 export async function POST(request: NextRequest) {
@@ -70,28 +122,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const host = process.env.SMTP_HOST || "smtp.gmail.com";
-    const user = process.env.SMTP_USER || "alimohamedhassan22@gmail.com";
-    const pass = (process.env.SMTP_PASS || "").replace(/\s+/g, "");
-    const to = process.env.CONTACT_TO_EMAIL || "alimohamedhassan22@gmail.com";
-
-    if (pass) {
-      const transporter = nodemailer.createTransport({
-        host,
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: process.env.SMTP_SECURE === "true",
-        auth: { user, pass },
-      });
-      await transporter.sendMail({
-        from: process.env.SMTP_FROM || user,
-        to,
-        replyTo: email,
-        subject: `Portfolio message from ${name}`,
-        text: `${name} <${email}>\n\n${message}`,
-      });
-    } else {
-      console.info("Contact form submission", { name, email, message });
-    }
+    await sendContactMail({ name, email, message });
 
     recent.set(fingerprint, Date.now());
     return NextResponse.json({ ok: true });
