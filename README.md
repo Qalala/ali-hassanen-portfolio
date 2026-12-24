@@ -42,27 +42,6 @@ The stack is:
 - `/privacy` and `/terms`
 - custom 404
 
-## Run locally
-
-```bash
-npm install
-copy .env.example .env.local
-npm run dev
-```
-
-Open http://localhost:3000
-
-## Contact form email
-
-The form sends through Gmail SMTP with an App Password.
-
-1. Turn on 2-Step Verification for the sending Gmail account.
-2. Create an App Password at https://myaccount.google.com/apppasswords
-3. Paste that 16-character password into `SMTP_PASS` in `.env.local`.
-4. Restart `npm run dev`.
-
-Keep `.env.local` private. It is gitignored.
-
 ## Deploy
 
 The app is ready for Vercel. Set `NEXT_PUBLIC_SITE_URL` to the live domain and add the SMTP variables from `.env.example`.
