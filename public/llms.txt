@@ -1,0 +1,24 @@
+# Ali Hassanen
+
+> Software engineering graduate based in Giza, Egypt. Portfolio covering web development, machine learning, and cybersecurity projects.
+
+## Identity
+- Name: Ali Mohamed Hassanen
+- Location: Giza, Egypt
+- Email: alimohamedhassan22@gmail.com
+- GitHub: https://github.com/Qalala
+- LinkedIn: https://www.linkedin.com/in/ali-m-hassanen22/
+- Instagram: https://www.instagram.com/Alibuildz/
+
+## Pages
+- Home: /
+- Projects: /projects
+- Contact: /contact
+- Privacy: /privacy
+- Terms: /terms
+
+## Selected work
+- REA Sports+ Website: https://www.reasportsplus.com/en
+- MediDiagnose: https://github.com/Qalala/medidiagnose
+- Zero-Trust Cloud Lab: https://github.com/Qalala/zero-trust-cloud-lab
+- Secure LAN Chat and MITM Demo: https://github.com/Qalala/MITM

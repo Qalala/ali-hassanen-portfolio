@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ali Hassanen Portfolio
 
-## Getting Started
+Interactive Matrix-themed portfolio for Ali Mohamed Hassanen, a software engineering graduate in Giza, Egypt. The site covers projects, credentials, a CRT boot sequence, a command terminal, and a contact form.
 
-First, run the development server:
+The stack is:
+- **Frontend**: Next.js + React + TypeScript + Tailwind CSS
+- **Motion**: GSAP + Motion + Lenis
+- **Backend**: Next.js Route Handlers + Nodemailer (Gmail SMTP)
+- **Media**: Canvas rain, Web Audio API, official YouTube and Spotify embeds
+
+## Tech stack
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- GSAP
+- Motion
+- Lenis
+- Nodemailer
+- Canvas API
+- Web Audio API
+- YouTube IFrame API
+- Spotify Embed iFrame API
+- YouTube / Spotify oEmbed
+- Vercel Analytics
+- next/font (Share Tech Mono, Noto Sans Arabic)
+
+## Features
+- Matrix rain with Arabic and English glyphs
+- Full-screen CRT boot sequence with skip
+- Header vinyl music player for YouTube or Spotify links
+- Command terminal (` key)
+- Project archive, IEEE paper panel, and credentials
+- Contact form with Gmail SMTP and QR codes
+- Privacy, terms, sitemap, and custom 404
+
+## Pages
+- `/` home
+- `/projects` project archive
+- `/contact` contact form and QR codes
+- `/thank-you` form confirmation
+- `/privacy` and `/terms`
+- custom 404
+
+## Run locally
 
 ```bash
+npm install
+copy .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact form email
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The form sends through Gmail SMTP with an App Password.
 
-## Learn More
+1. Turn on 2-Step Verification for the sending Gmail account.
+2. Create an App Password at https://myaccount.google.com/apppasswords
+3. Paste that 16-character password into `SMTP_PASS` in `.env.local`.
+4. Restart `npm run dev`.
 
-To learn more about Next.js, take a look at the following resources:
+Keep `.env.local` private. It is gitignored.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app is ready for Vercel. Set `NEXT_PUBLIC_SITE_URL` to the live domain and add the SMTP variables from `.env.example`.
