@@ -14,15 +14,15 @@ export default function PrivacyPage() {
       <div className="mt-6 space-y-4 text-sm leading-7">
         <p>
           This portfolio is operated by {profile.fullName} in {profile.location}. It collects only the
-          information needed to reply to messages and to remember cookie choices.
+          information needed to reply to messages.
         </p>
         <p>
           The contact form asks for your name, email, and message. That data is used to respond to your
           inquiry. It is not sold.
         </p>
         <p>
-          Essential cookies store your cookie banner choice. Optional analytics load only if you accept
-          cookies.
+          This site uses Vercel Analytics to understand aggregate traffic. It does not use a cookie
+          consent banner.
         </p>
         <p>
           The header music player uses official YouTube and Spotify embeds. Those services may set their

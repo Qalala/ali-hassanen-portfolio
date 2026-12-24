@@ -52,7 +52,7 @@ export default function HomePage() {
             <Link href="/contact" className="btn-ghost">
               Contact me
             </Link>
-            <a href={profile.cvPath} className="btn-ghost">
+            <a href={profile.cvPath} className="btn-ghost" target="_blank" rel="noopener noreferrer">
               Download CV
             </a>
           </div>

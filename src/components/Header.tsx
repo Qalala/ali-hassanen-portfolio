@@ -40,7 +40,7 @@ export default function Header({ onOpenTerminal }: Props) {
               <MatrixHoverText text={link.label} />
             </Link>
           ))}
-          <a href={profile.cvPath} className="nav-tab text-sm">
+          <a href={profile.cvPath} className="nav-tab text-sm" target="_blank" rel="noopener noreferrer">
             <MatrixHoverText text="Download CV" />
           </a>
           <button type="button" className="btn-matrix inline-flex items-center gap-2" onClick={onOpenTerminal}>
@@ -72,7 +72,7 @@ export default function Header({ onOpenTerminal }: Props) {
                 <MatrixHoverText text={link.label} />
               </Link>
             ))}
-            <a href={profile.cvPath} className="nav-tab">
+            <a href={profile.cvPath} className="nav-tab" target="_blank" rel="noopener noreferrer">
               <MatrixHoverText text="Download CV" />
             </a>
             <button

@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import MatrixRain from "@/components/MatrixRain";
 import BootSequence from "@/components/BootSequence";
 import Terminal from "@/components/Terminal";
-import CookieBanner from "@/components/CookieBanner";
 import StickyCta from "@/components/StickyCta";
 import SmoothScroll from "@/components/SmoothScroll";
 import AnalyticsGate from "@/components/AnalyticsGate";
@@ -51,7 +50,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <Footer />
         </div>
         <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
-        <CookieBanner />
         <StickyCta />
         <AnalyticsGate />
       </div>

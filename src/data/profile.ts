@@ -15,7 +15,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/ali-m-hassanen22/",
   instagram: "https://www.instagram.com/Alibuildz/",
   instagramHandle: "@Alibuildz",
-  cvPath: "/Ali_Hassanen_CV.pdf",
+  cvPath: "/Ali_HassanenCV.pdf",
   summary:
     "A tech-savvy fresh graduate with a strong passion for technology and devices. Experienced across programming, web development, machine learning, cloud computing, and networking through academic projects and hands-on practice. Foundational understanding of cybersecurity, complemented by a one-month IBM SkillsBuild cybersecurity program and practical labs. Seeking opportunities to expand technical expertise and contribute in dynamic environments.",
 } as const;
